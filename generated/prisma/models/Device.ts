@@ -37,37 +37,52 @@ export type DeviceSumAggregateOutputType = {
 export type DeviceMinAggregateOutputType = {
   id: string | null
   userId: string | null
+  subscriptionId: string | null
   name: string | null
+  platform: string | null
   uuid: string | null
+  inboundId: number | null
   email: string | null
   subId: string | null
-  inboundId: number | null
   expiresAt: Date | null
+  lastSeen: Date | null
+  lastIp: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type DeviceMaxAggregateOutputType = {
   id: string | null
   userId: string | null
+  subscriptionId: string | null
   name: string | null
+  platform: string | null
   uuid: string | null
+  inboundId: number | null
   email: string | null
   subId: string | null
-  inboundId: number | null
   expiresAt: Date | null
+  lastSeen: Date | null
+  lastIp: string | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type DeviceCountAggregateOutputType = {
   id: number
   userId: number
+  subscriptionId: number
   name: number
+  platform: number
   uuid: number
+  inboundId: number
   email: number
   subId: number
-  inboundId: number
   expiresAt: number
+  lastSeen: number
+  lastIp: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
@@ -83,37 +98,52 @@ export type DeviceSumAggregateInputType = {
 export type DeviceMinAggregateInputType = {
   id?: true
   userId?: true
+  subscriptionId?: true
   name?: true
+  platform?: true
   uuid?: true
+  inboundId?: true
   email?: true
   subId?: true
-  inboundId?: true
   expiresAt?: true
+  lastSeen?: true
+  lastIp?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type DeviceMaxAggregateInputType = {
   id?: true
   userId?: true
+  subscriptionId?: true
   name?: true
+  platform?: true
   uuid?: true
+  inboundId?: true
   email?: true
   subId?: true
-  inboundId?: true
   expiresAt?: true
+  lastSeen?: true
+  lastIp?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type DeviceCountAggregateInputType = {
   id?: true
   userId?: true
+  subscriptionId?: true
   name?: true
+  platform?: true
   uuid?: true
+  inboundId?: true
   email?: true
   subId?: true
-  inboundId?: true
   expiresAt?: true
+  lastSeen?: true
+  lastIp?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -206,13 +236,18 @@ export type DeviceGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 export type DeviceGroupByOutputType = {
   id: string
   userId: string
+  subscriptionId: string | null
   name: string
+  platform: string | null
   uuid: string
+  inboundId: number
   email: string
   subId: string | null
-  inboundId: number
   expiresAt: Date | null
+  lastSeen: Date | null
+  lastIp: string | null
   createdAt: Date
+  updatedAt: Date
   _count: DeviceCountAggregateOutputType | null
   _avg: DeviceAvgAggregateOutputType | null
   _sum: DeviceSumAggregateOutputType | null
@@ -241,26 +276,38 @@ export type DeviceWhereInput = {
   NOT?: Prisma.DeviceWhereInput | Prisma.DeviceWhereInput[]
   id?: Prisma.StringFilter<"Device"> | string
   userId?: Prisma.StringFilter<"Device"> | string
+  subscriptionId?: Prisma.StringNullableFilter<"Device"> | string | null
   name?: Prisma.StringFilter<"Device"> | string
+  platform?: Prisma.StringNullableFilter<"Device"> | string | null
   uuid?: Prisma.StringFilter<"Device"> | string
+  inboundId?: Prisma.IntFilter<"Device"> | number
   email?: Prisma.StringFilter<"Device"> | string
   subId?: Prisma.StringNullableFilter<"Device"> | string | null
-  inboundId?: Prisma.IntFilter<"Device"> | number
   expiresAt?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  lastSeen?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  lastIp?: Prisma.StringNullableFilter<"Device"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type DeviceOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
+  platform?: Prisma.SortOrderInput | Prisma.SortOrder
   uuid?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   subId?: Prisma.SortOrderInput | Prisma.SortOrder
-  inboundId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSeen?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastIp?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
+  subscription?: Prisma.SubscriptionOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -272,24 +319,35 @@ export type DeviceWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.DeviceWhereInput[]
   NOT?: Prisma.DeviceWhereInput | Prisma.DeviceWhereInput[]
   userId?: Prisma.StringFilter<"Device"> | string
+  subscriptionId?: Prisma.StringNullableFilter<"Device"> | string | null
   name?: Prisma.StringFilter<"Device"> | string
-  subId?: Prisma.StringNullableFilter<"Device"> | string | null
+  platform?: Prisma.StringNullableFilter<"Device"> | string | null
   inboundId?: Prisma.IntFilter<"Device"> | number
+  subId?: Prisma.StringNullableFilter<"Device"> | string | null
   expiresAt?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  lastSeen?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  lastIp?: Prisma.StringNullableFilter<"Device"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "uuid" | "email">
 
 export type DeviceOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
+  platform?: Prisma.SortOrderInput | Prisma.SortOrder
   uuid?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   subId?: Prisma.SortOrderInput | Prisma.SortOrder
-  inboundId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastSeen?: Prisma.SortOrderInput | Prisma.SortOrder
+  lastIp?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.DeviceCountOrderByAggregateInput
   _avg?: Prisma.DeviceAvgOrderByAggregateInput
   _max?: Prisma.DeviceMaxOrderByAggregateInput
@@ -303,96 +361,135 @@ export type DeviceScalarWhereWithAggregatesInput = {
   NOT?: Prisma.DeviceScalarWhereWithAggregatesInput | Prisma.DeviceScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Device"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Device"> | string
+  subscriptionId?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"Device"> | string
+  platform?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
   uuid?: Prisma.StringWithAggregatesFilter<"Device"> | string
+  inboundId?: Prisma.IntWithAggregatesFilter<"Device"> | number
   email?: Prisma.StringWithAggregatesFilter<"Device"> | string
   subId?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
-  inboundId?: Prisma.IntWithAggregatesFilter<"Device"> | number
   expiresAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Device"> | Date | string | null
+  lastSeen?: Prisma.DateTimeNullableWithAggregatesFilter<"Device"> | Date | string | null
+  lastIp?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Device"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Device"> | Date | string
 }
 
 export type DeviceCreateInput = {
   id?: string
   name: string
+  platform?: string | null
   uuid: string
+  inboundId: number
   email: string
   subId?: string | null
-  inboundId: number
   expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutDevicesInput
   user: Prisma.UserCreateNestedOneWithoutDevicesInput
 }
 
 export type DeviceUncheckedCreateInput = {
   id?: string
   userId: string
+  subscriptionId?: string | null
   name: string
+  platform?: string | null
   uuid: string
+  inboundId: number
   email: string
   subId?: string | null
-  inboundId: number
   expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type DeviceUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscription?: Prisma.SubscriptionUpdateOneWithoutDevicesNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutDevicesNestedInput
 }
 
 export type DeviceUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DeviceCreateManyInput = {
   id?: string
   userId: string
+  subscriptionId?: string | null
   name: string
+  platform?: string | null
   uuid: string
+  inboundId: number
   email: string
   subId?: string | null
-  inboundId: number
   expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type DeviceUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DeviceUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DeviceListRelationFilter = {
@@ -408,13 +505,18 @@ export type DeviceOrderByRelationAggregateInput = {
 export type DeviceCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   uuid?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   subId?: Prisma.SortOrder
-  inboundId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
+  lastSeen?: Prisma.SortOrder
+  lastIp?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type DeviceAvgOrderByAggregateInput = {
@@ -424,25 +526,35 @@ export type DeviceAvgOrderByAggregateInput = {
 export type DeviceMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   uuid?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   subId?: Prisma.SortOrder
-  inboundId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
+  lastSeen?: Prisma.SortOrder
+  lastIp?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type DeviceMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  subscriptionId?: Prisma.SortOrder
   name?: Prisma.SortOrder
+  platform?: Prisma.SortOrder
   uuid?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
   email?: Prisma.SortOrder
   subId?: Prisma.SortOrder
-  inboundId?: Prisma.SortOrder
   expiresAt?: Prisma.SortOrder
+  lastSeen?: Prisma.SortOrder
+  lastIp?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type DeviceSumOrderByAggregateInput = {
@@ -491,38 +603,78 @@ export type DeviceUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.DeviceScalarWhereInput | Prisma.DeviceScalarWhereInput[]
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type DeviceCreateNestedManyWithoutSubscriptionInput = {
+  create?: Prisma.XOR<Prisma.DeviceCreateWithoutSubscriptionInput, Prisma.DeviceUncheckedCreateWithoutSubscriptionInput> | Prisma.DeviceCreateWithoutSubscriptionInput[] | Prisma.DeviceUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutSubscriptionInput | Prisma.DeviceCreateOrConnectWithoutSubscriptionInput[]
+  createMany?: Prisma.DeviceCreateManySubscriptionInputEnvelope
+  connect?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
 }
 
-export type IntFieldUpdateOperationsInput = {
-  set?: number
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
+export type DeviceUncheckedCreateNestedManyWithoutSubscriptionInput = {
+  create?: Prisma.XOR<Prisma.DeviceCreateWithoutSubscriptionInput, Prisma.DeviceUncheckedCreateWithoutSubscriptionInput> | Prisma.DeviceCreateWithoutSubscriptionInput[] | Prisma.DeviceUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutSubscriptionInput | Prisma.DeviceCreateOrConnectWithoutSubscriptionInput[]
+  createMany?: Prisma.DeviceCreateManySubscriptionInputEnvelope
+  connect?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+}
+
+export type DeviceUpdateManyWithoutSubscriptionNestedInput = {
+  create?: Prisma.XOR<Prisma.DeviceCreateWithoutSubscriptionInput, Prisma.DeviceUncheckedCreateWithoutSubscriptionInput> | Prisma.DeviceCreateWithoutSubscriptionInput[] | Prisma.DeviceUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutSubscriptionInput | Prisma.DeviceCreateOrConnectWithoutSubscriptionInput[]
+  upsert?: Prisma.DeviceUpsertWithWhereUniqueWithoutSubscriptionInput | Prisma.DeviceUpsertWithWhereUniqueWithoutSubscriptionInput[]
+  createMany?: Prisma.DeviceCreateManySubscriptionInputEnvelope
+  set?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  disconnect?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  delete?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  connect?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  update?: Prisma.DeviceUpdateWithWhereUniqueWithoutSubscriptionInput | Prisma.DeviceUpdateWithWhereUniqueWithoutSubscriptionInput[]
+  updateMany?: Prisma.DeviceUpdateManyWithWhereWithoutSubscriptionInput | Prisma.DeviceUpdateManyWithWhereWithoutSubscriptionInput[]
+  deleteMany?: Prisma.DeviceScalarWhereInput | Prisma.DeviceScalarWhereInput[]
+}
+
+export type DeviceUncheckedUpdateManyWithoutSubscriptionNestedInput = {
+  create?: Prisma.XOR<Prisma.DeviceCreateWithoutSubscriptionInput, Prisma.DeviceUncheckedCreateWithoutSubscriptionInput> | Prisma.DeviceCreateWithoutSubscriptionInput[] | Prisma.DeviceUncheckedCreateWithoutSubscriptionInput[]
+  connectOrCreate?: Prisma.DeviceCreateOrConnectWithoutSubscriptionInput | Prisma.DeviceCreateOrConnectWithoutSubscriptionInput[]
+  upsert?: Prisma.DeviceUpsertWithWhereUniqueWithoutSubscriptionInput | Prisma.DeviceUpsertWithWhereUniqueWithoutSubscriptionInput[]
+  createMany?: Prisma.DeviceCreateManySubscriptionInputEnvelope
+  set?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  disconnect?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  delete?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  connect?: Prisma.DeviceWhereUniqueInput | Prisma.DeviceWhereUniqueInput[]
+  update?: Prisma.DeviceUpdateWithWhereUniqueWithoutSubscriptionInput | Prisma.DeviceUpdateWithWhereUniqueWithoutSubscriptionInput[]
+  updateMany?: Prisma.DeviceUpdateManyWithWhereWithoutSubscriptionInput | Prisma.DeviceUpdateManyWithWhereWithoutSubscriptionInput[]
+  deleteMany?: Prisma.DeviceScalarWhereInput | Prisma.DeviceScalarWhereInput[]
 }
 
 export type DeviceCreateWithoutUserInput = {
   id?: string
   name: string
+  platform?: string | null
   uuid: string
+  inboundId: number
   email: string
   subId?: string | null
-  inboundId: number
   expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutDevicesInput
 }
 
 export type DeviceUncheckedCreateWithoutUserInput = {
   id?: string
+  subscriptionId?: string | null
   name: string
+  platform?: string | null
   uuid: string
+  inboundId: number
   email: string
   subId?: string | null
-  inboundId: number
   expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type DeviceCreateOrConnectWithoutUserInput = {
@@ -557,57 +709,204 @@ export type DeviceScalarWhereInput = {
   NOT?: Prisma.DeviceScalarWhereInput | Prisma.DeviceScalarWhereInput[]
   id?: Prisma.StringFilter<"Device"> | string
   userId?: Prisma.StringFilter<"Device"> | string
+  subscriptionId?: Prisma.StringNullableFilter<"Device"> | string | null
   name?: Prisma.StringFilter<"Device"> | string
+  platform?: Prisma.StringNullableFilter<"Device"> | string | null
   uuid?: Prisma.StringFilter<"Device"> | string
+  inboundId?: Prisma.IntFilter<"Device"> | number
   email?: Prisma.StringFilter<"Device"> | string
   subId?: Prisma.StringNullableFilter<"Device"> | string | null
-  inboundId?: Prisma.IntFilter<"Device"> | number
   expiresAt?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  lastSeen?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  lastIp?: Prisma.StringNullableFilter<"Device"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Device"> | Date | string
+}
+
+export type DeviceCreateWithoutSubscriptionInput = {
+  id?: string
+  name: string
+  platform?: string | null
+  uuid: string
+  inboundId: number
+  email: string
+  subId?: string | null
+  expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutDevicesInput
+}
+
+export type DeviceUncheckedCreateWithoutSubscriptionInput = {
+  id?: string
+  userId: string
+  name: string
+  platform?: string | null
+  uuid: string
+  inboundId: number
+  email: string
+  subId?: string | null
+  expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DeviceCreateOrConnectWithoutSubscriptionInput = {
+  where: Prisma.DeviceWhereUniqueInput
+  create: Prisma.XOR<Prisma.DeviceCreateWithoutSubscriptionInput, Prisma.DeviceUncheckedCreateWithoutSubscriptionInput>
+}
+
+export type DeviceCreateManySubscriptionInputEnvelope = {
+  data: Prisma.DeviceCreateManySubscriptionInput | Prisma.DeviceCreateManySubscriptionInput[]
+  skipDuplicates?: boolean
+}
+
+export type DeviceUpsertWithWhereUniqueWithoutSubscriptionInput = {
+  where: Prisma.DeviceWhereUniqueInput
+  update: Prisma.XOR<Prisma.DeviceUpdateWithoutSubscriptionInput, Prisma.DeviceUncheckedUpdateWithoutSubscriptionInput>
+  create: Prisma.XOR<Prisma.DeviceCreateWithoutSubscriptionInput, Prisma.DeviceUncheckedCreateWithoutSubscriptionInput>
+}
+
+export type DeviceUpdateWithWhereUniqueWithoutSubscriptionInput = {
+  where: Prisma.DeviceWhereUniqueInput
+  data: Prisma.XOR<Prisma.DeviceUpdateWithoutSubscriptionInput, Prisma.DeviceUncheckedUpdateWithoutSubscriptionInput>
+}
+
+export type DeviceUpdateManyWithWhereWithoutSubscriptionInput = {
+  where: Prisma.DeviceScalarWhereInput
+  data: Prisma.XOR<Prisma.DeviceUpdateManyMutationInput, Prisma.DeviceUncheckedUpdateManyWithoutSubscriptionInput>
 }
 
 export type DeviceCreateManyUserInput = {
   id?: string
+  subscriptionId?: string | null
   name: string
+  platform?: string | null
   uuid: string
+  inboundId: number
   email: string
   subId?: string | null
-  inboundId: number
   expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type DeviceUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  subscription?: Prisma.SubscriptionUpdateOneWithoutDevicesNestedInput
 }
 
 export type DeviceUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DeviceUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  subscriptionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   email?: Prisma.StringFieldUpdateOperationsInput | string
   subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
   expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DeviceCreateManySubscriptionInput = {
+  id?: string
+  userId: string
+  name: string
+  platform?: string | null
+  uuid: string
+  inboundId: number
+  email: string
+  subId?: string | null
+  expiresAt?: Date | string | null
+  lastSeen?: Date | string | null
+  lastIp?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type DeviceUpdateWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutDevicesNestedInput
+}
+
+export type DeviceUncheckedUpdateWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type DeviceUncheckedUpdateManyWithoutSubscriptionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  platform?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  uuid?: Prisma.StringFieldUpdateOperationsInput | string
+  inboundId?: Prisma.IntFieldUpdateOperationsInput | number
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  subId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  expiresAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastSeen?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastIp?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 
@@ -615,80 +914,112 @@ export type DeviceUncheckedUpdateManyWithoutUserInput = {
 export type DeviceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  subscriptionId?: boolean
   name?: boolean
+  platform?: boolean
   uuid?: boolean
+  inboundId?: boolean
   email?: boolean
   subId?: boolean
-  inboundId?: boolean
   expiresAt?: boolean
+  lastSeen?: boolean
+  lastIp?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  subscription?: boolean | Prisma.Device$subscriptionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["device"]>
 
 export type DeviceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  subscriptionId?: boolean
   name?: boolean
+  platform?: boolean
   uuid?: boolean
+  inboundId?: boolean
   email?: boolean
   subId?: boolean
-  inboundId?: boolean
   expiresAt?: boolean
+  lastSeen?: boolean
+  lastIp?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  subscription?: boolean | Prisma.Device$subscriptionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["device"]>
 
 export type DeviceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
+  subscriptionId?: boolean
   name?: boolean
+  platform?: boolean
   uuid?: boolean
+  inboundId?: boolean
   email?: boolean
   subId?: boolean
-  inboundId?: boolean
   expiresAt?: boolean
+  lastSeen?: boolean
+  lastIp?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
+  subscription?: boolean | Prisma.Device$subscriptionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["device"]>
 
 export type DeviceSelectScalar = {
   id?: boolean
   userId?: boolean
+  subscriptionId?: boolean
   name?: boolean
+  platform?: boolean
   uuid?: boolean
+  inboundId?: boolean
   email?: boolean
   subId?: boolean
-  inboundId?: boolean
   expiresAt?: boolean
+  lastSeen?: boolean
+  lastIp?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "name" | "uuid" | "email" | "subId" | "inboundId" | "expiresAt" | "createdAt", ExtArgs["result"]["device"]>
+export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "subscriptionId" | "name" | "platform" | "uuid" | "inboundId" | "email" | "subId" | "expiresAt" | "lastSeen" | "lastIp" | "createdAt" | "updatedAt", ExtArgs["result"]["device"]>
 export type DeviceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subscription?: boolean | Prisma.Device$subscriptionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type DeviceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subscription?: boolean | Prisma.Device$subscriptionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type DeviceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  subscription?: boolean | Prisma.Device$subscriptionArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $DevicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Device"
   objects: {
+    subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
+    subscriptionId: string | null
     name: string
+    platform: string | null
     uuid: string
+    inboundId: number
     email: string
     subId: string | null
-    inboundId: number
     expiresAt: Date | null
+    lastSeen: Date | null
+    lastIp: string | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["device"]>
   composites: {}
 }
@@ -1083,6 +1414,7 @@ readonly fields: DeviceFieldRefs;
  */
 export interface Prisma__DeviceClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  subscription<T extends Prisma.Device$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Device$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1115,13 +1447,18 @@ export interface Prisma__DeviceClient<T, Null = never, ExtArgs extends runtime.T
 export interface DeviceFieldRefs {
   readonly id: Prisma.FieldRef<"Device", 'String'>
   readonly userId: Prisma.FieldRef<"Device", 'String'>
+  readonly subscriptionId: Prisma.FieldRef<"Device", 'String'>
   readonly name: Prisma.FieldRef<"Device", 'String'>
+  readonly platform: Prisma.FieldRef<"Device", 'String'>
   readonly uuid: Prisma.FieldRef<"Device", 'String'>
+  readonly inboundId: Prisma.FieldRef<"Device", 'Int'>
   readonly email: Prisma.FieldRef<"Device", 'String'>
   readonly subId: Prisma.FieldRef<"Device", 'String'>
-  readonly inboundId: Prisma.FieldRef<"Device", 'Int'>
   readonly expiresAt: Prisma.FieldRef<"Device", 'DateTime'>
+  readonly lastSeen: Prisma.FieldRef<"Device", 'DateTime'>
+  readonly lastIp: Prisma.FieldRef<"Device", 'String'>
   readonly createdAt: Prisma.FieldRef<"Device", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Device", 'DateTime'>
 }
     
 
@@ -1520,6 +1857,25 @@ export type DeviceDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Devices to delete.
    */
   limit?: number
+}
+
+/**
+ * Device.subscription
+ */
+export type Device$subscriptionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Subscription
+   */
+  select?: Prisma.SubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Subscription
+   */
+  omit?: Prisma.SubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SubscriptionInclude<ExtArgs> | null
+  where?: Prisma.SubscriptionWhereInput
 }
 
 /**

@@ -28,74 +28,140 @@ export type AggregateServer = {
 
 export type ServerAvgAggregateOutputType = {
   panelPort: number | null
+  inboundId: number | null
+  load: number | null
+  ping: number | null
 }
 
 export type ServerSumAggregateOutputType = {
   panelPort: number | null
+  inboundId: number | null
+  load: number | null
+  ping: number | null
 }
 
 export type ServerMinAggregateOutputType = {
   id: string | null
   name: string | null
   country: string | null
+  city: string | null
+  flag: string | null
   host: string | null
   panelPort: number | null
+  inboundId: number | null
+  publicKey: string | null
+  subscriptionUrl: string | null
+  isActive: boolean | null
+  load: number | null
+  ping: number | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ServerMaxAggregateOutputType = {
   id: string | null
   name: string | null
   country: string | null
+  city: string | null
+  flag: string | null
   host: string | null
   panelPort: number | null
+  inboundId: number | null
+  publicKey: string | null
+  subscriptionUrl: string | null
+  isActive: boolean | null
+  load: number | null
+  ping: number | null
   createdAt: Date | null
+  updatedAt: Date | null
 }
 
 export type ServerCountAggregateOutputType = {
   id: number
   name: number
   country: number
+  city: number
+  flag: number
   host: number
   panelPort: number
+  inboundId: number
+  publicKey: number
+  subscriptionUrl: number
+  isActive: number
+  load: number
+  ping: number
   createdAt: number
+  updatedAt: number
   _all: number
 }
 
 
 export type ServerAvgAggregateInputType = {
   panelPort?: true
+  inboundId?: true
+  load?: true
+  ping?: true
 }
 
 export type ServerSumAggregateInputType = {
   panelPort?: true
+  inboundId?: true
+  load?: true
+  ping?: true
 }
 
 export type ServerMinAggregateInputType = {
   id?: true
   name?: true
   country?: true
+  city?: true
+  flag?: true
   host?: true
   panelPort?: true
+  inboundId?: true
+  publicKey?: true
+  subscriptionUrl?: true
+  isActive?: true
+  load?: true
+  ping?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ServerMaxAggregateInputType = {
   id?: true
   name?: true
   country?: true
+  city?: true
+  flag?: true
   host?: true
   panelPort?: true
+  inboundId?: true
+  publicKey?: true
+  subscriptionUrl?: true
+  isActive?: true
+  load?: true
+  ping?: true
   createdAt?: true
+  updatedAt?: true
 }
 
 export type ServerCountAggregateInputType = {
   id?: true
   name?: true
   country?: true
+  city?: true
+  flag?: true
   host?: true
   panelPort?: true
+  inboundId?: true
+  publicKey?: true
+  subscriptionUrl?: true
+  isActive?: true
+  load?: true
+  ping?: true
   createdAt?: true
+  updatedAt?: true
   _all?: true
 }
 
@@ -189,9 +255,18 @@ export type ServerGroupByOutputType = {
   id: string
   name: string
   country: string
+  city: string | null
+  flag: string | null
   host: string
   panelPort: number
+  inboundId: number | null
+  publicKey: string | null
+  subscriptionUrl: string | null
+  isActive: boolean
+  load: number | null
+  ping: number | null
   createdAt: Date
+  updatedAt: Date
   _count: ServerCountAggregateOutputType | null
   _avg: ServerAvgAggregateOutputType | null
   _sum: ServerSumAggregateOutputType | null
@@ -221,18 +296,36 @@ export type ServerWhereInput = {
   id?: Prisma.StringFilter<"Server"> | string
   name?: Prisma.StringFilter<"Server"> | string
   country?: Prisma.StringFilter<"Server"> | string
+  city?: Prisma.StringNullableFilter<"Server"> | string | null
+  flag?: Prisma.StringNullableFilter<"Server"> | string | null
   host?: Prisma.StringFilter<"Server"> | string
   panelPort?: Prisma.IntFilter<"Server"> | number
+  inboundId?: Prisma.IntNullableFilter<"Server"> | number | null
+  publicKey?: Prisma.StringNullableFilter<"Server"> | string | null
+  subscriptionUrl?: Prisma.StringNullableFilter<"Server"> | string | null
+  isActive?: Prisma.BoolFilter<"Server"> | boolean
+  load?: Prisma.IntNullableFilter<"Server"> | number | null
+  ping?: Prisma.IntNullableFilter<"Server"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Server"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Server"> | Date | string
 }
 
 export type ServerOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  flag?: Prisma.SortOrderInput | Prisma.SortOrder
   host?: Prisma.SortOrder
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  load?: Prisma.SortOrderInput | Prisma.SortOrder
+  ping?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServerWhereUniqueInput = Prisma.AtLeast<{
@@ -242,18 +335,36 @@ export type ServerWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ServerWhereInput | Prisma.ServerWhereInput[]
   name?: Prisma.StringFilter<"Server"> | string
   country?: Prisma.StringFilter<"Server"> | string
+  city?: Prisma.StringNullableFilter<"Server"> | string | null
+  flag?: Prisma.StringNullableFilter<"Server"> | string | null
   host?: Prisma.StringFilter<"Server"> | string
   panelPort?: Prisma.IntFilter<"Server"> | number
+  inboundId?: Prisma.IntNullableFilter<"Server"> | number | null
+  publicKey?: Prisma.StringNullableFilter<"Server"> | string | null
+  subscriptionUrl?: Prisma.StringNullableFilter<"Server"> | string | null
+  isActive?: Prisma.BoolFilter<"Server"> | boolean
+  load?: Prisma.IntNullableFilter<"Server"> | number | null
+  ping?: Prisma.IntNullableFilter<"Server"> | number | null
   createdAt?: Prisma.DateTimeFilter<"Server"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"Server"> | Date | string
 }, "id">
 
 export type ServerOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
+  flag?: Prisma.SortOrderInput | Prisma.SortOrder
   host?: Prisma.SortOrder
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrderInput | Prisma.SortOrder
+  publicKey?: Prisma.SortOrderInput | Prisma.SortOrder
+  subscriptionUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  load?: Prisma.SortOrderInput | Prisma.SortOrder
+  ping?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
   _count?: Prisma.ServerCountOrderByAggregateInput
   _avg?: Prisma.ServerAvgOrderByAggregateInput
   _max?: Prisma.ServerMaxOrderByAggregateInput
@@ -268,107 +379,220 @@ export type ServerScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Server"> | string
   name?: Prisma.StringWithAggregatesFilter<"Server"> | string
   country?: Prisma.StringWithAggregatesFilter<"Server"> | string
+  city?: Prisma.StringNullableWithAggregatesFilter<"Server"> | string | null
+  flag?: Prisma.StringNullableWithAggregatesFilter<"Server"> | string | null
   host?: Prisma.StringWithAggregatesFilter<"Server"> | string
   panelPort?: Prisma.IntWithAggregatesFilter<"Server"> | number
+  inboundId?: Prisma.IntNullableWithAggregatesFilter<"Server"> | number | null
+  publicKey?: Prisma.StringNullableWithAggregatesFilter<"Server"> | string | null
+  subscriptionUrl?: Prisma.StringNullableWithAggregatesFilter<"Server"> | string | null
+  isActive?: Prisma.BoolWithAggregatesFilter<"Server"> | boolean
+  load?: Prisma.IntNullableWithAggregatesFilter<"Server"> | number | null
+  ping?: Prisma.IntNullableWithAggregatesFilter<"Server"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Server"> | Date | string
+  updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Server"> | Date | string
 }
 
 export type ServerCreateInput = {
   id?: string
   name: string
   country: string
+  city?: string | null
+  flag?: string | null
   host: string
   panelPort: number
+  inboundId?: number | null
+  publicKey?: string | null
+  subscriptionUrl?: string | null
+  isActive?: boolean
+  load?: number | null
+  ping?: number | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ServerUncheckedCreateInput = {
   id?: string
   name: string
   country: string
+  city?: string | null
+  flag?: string | null
   host: string
   panelPort: number
+  inboundId?: number | null
+  publicKey?: string | null
+  subscriptionUrl?: string | null
+  isActive?: boolean
+  load?: number | null
+  ping?: number | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ServerUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   host?: Prisma.StringFieldUpdateOperationsInput | string
   panelPort?: Prisma.IntFieldUpdateOperationsInput | number
+  inboundId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  publicKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  load?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ping?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServerUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   host?: Prisma.StringFieldUpdateOperationsInput | string
   panelPort?: Prisma.IntFieldUpdateOperationsInput | number
+  inboundId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  publicKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  load?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ping?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServerCreateManyInput = {
   id?: string
   name: string
   country: string
+  city?: string | null
+  flag?: string | null
   host: string
   panelPort: number
+  inboundId?: number | null
+  publicKey?: string | null
+  subscriptionUrl?: string | null
+  isActive?: boolean
+  load?: number | null
+  ping?: number | null
   createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type ServerUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   host?: Prisma.StringFieldUpdateOperationsInput | string
   panelPort?: Prisma.IntFieldUpdateOperationsInput | number
+  inboundId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  publicKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  load?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ping?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServerUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   country?: Prisma.StringFieldUpdateOperationsInput | string
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  flag?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   host?: Prisma.StringFieldUpdateOperationsInput | string
   panelPort?: Prisma.IntFieldUpdateOperationsInput | number
+  inboundId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  publicKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  subscriptionUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  load?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  ping?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type ServerCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  flag?: Prisma.SortOrder
   host?: Prisma.SortOrder
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
+  publicKey?: Prisma.SortOrder
+  subscriptionUrl?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  load?: Prisma.SortOrder
+  ping?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServerAvgOrderByAggregateInput = {
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
+  load?: Prisma.SortOrder
+  ping?: Prisma.SortOrder
 }
 
 export type ServerMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  flag?: Prisma.SortOrder
   host?: Prisma.SortOrder
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
+  publicKey?: Prisma.SortOrder
+  subscriptionUrl?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  load?: Prisma.SortOrder
+  ping?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServerMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
   country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
+  flag?: Prisma.SortOrder
   host?: Prisma.SortOrder
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
+  publicKey?: Prisma.SortOrder
+  subscriptionUrl?: Prisma.SortOrder
+  isActive?: Prisma.SortOrder
+  load?: Prisma.SortOrder
+  ping?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  updatedAt?: Prisma.SortOrder
 }
 
 export type ServerSumOrderByAggregateInput = {
   panelPort?: Prisma.SortOrder
+  inboundId?: Prisma.SortOrder
+  load?: Prisma.SortOrder
+  ping?: Prisma.SortOrder
+}
+
+export type NullableIntFieldUpdateOperationsInput = {
+  set?: number | null
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 
@@ -377,39 +601,75 @@ export type ServerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   name?: boolean
   country?: boolean
+  city?: boolean
+  flag?: boolean
   host?: boolean
   panelPort?: boolean
+  inboundId?: boolean
+  publicKey?: boolean
+  subscriptionUrl?: boolean
+  isActive?: boolean
+  load?: boolean
+  ping?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["server"]>
 
 export type ServerSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   country?: boolean
+  city?: boolean
+  flag?: boolean
   host?: boolean
   panelPort?: boolean
+  inboundId?: boolean
+  publicKey?: boolean
+  subscriptionUrl?: boolean
+  isActive?: boolean
+  load?: boolean
+  ping?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["server"]>
 
 export type ServerSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   name?: boolean
   country?: boolean
+  city?: boolean
+  flag?: boolean
   host?: boolean
   panelPort?: boolean
+  inboundId?: boolean
+  publicKey?: boolean
+  subscriptionUrl?: boolean
+  isActive?: boolean
+  load?: boolean
+  ping?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }, ExtArgs["result"]["server"]>
 
 export type ServerSelectScalar = {
   id?: boolean
   name?: boolean
   country?: boolean
+  city?: boolean
+  flag?: boolean
   host?: boolean
   panelPort?: boolean
+  inboundId?: boolean
+  publicKey?: boolean
+  subscriptionUrl?: boolean
+  isActive?: boolean
+  load?: boolean
+  ping?: boolean
   createdAt?: boolean
+  updatedAt?: boolean
 }
 
-export type ServerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "country" | "host" | "panelPort" | "createdAt", ExtArgs["result"]["server"]>
+export type ServerOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "country" | "city" | "flag" | "host" | "panelPort" | "inboundId" | "publicKey" | "subscriptionUrl" | "isActive" | "load" | "ping" | "createdAt" | "updatedAt", ExtArgs["result"]["server"]>
 
 export type $ServerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Server"
@@ -418,9 +678,18 @@ export type $ServerPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: string
     name: string
     country: string
+    city: string | null
+    flag: string | null
     host: string
     panelPort: number
+    inboundId: number | null
+    publicKey: string | null
+    subscriptionUrl: string | null
+    isActive: boolean
+    load: number | null
+    ping: number | null
     createdAt: Date
+    updatedAt: Date
   }, ExtArgs["result"]["server"]>
   composites: {}
 }
@@ -847,9 +1116,18 @@ export interface ServerFieldRefs {
   readonly id: Prisma.FieldRef<"Server", 'String'>
   readonly name: Prisma.FieldRef<"Server", 'String'>
   readonly country: Prisma.FieldRef<"Server", 'String'>
+  readonly city: Prisma.FieldRef<"Server", 'String'>
+  readonly flag: Prisma.FieldRef<"Server", 'String'>
   readonly host: Prisma.FieldRef<"Server", 'String'>
   readonly panelPort: Prisma.FieldRef<"Server", 'Int'>
+  readonly inboundId: Prisma.FieldRef<"Server", 'Int'>
+  readonly publicKey: Prisma.FieldRef<"Server", 'String'>
+  readonly subscriptionUrl: Prisma.FieldRef<"Server", 'String'>
+  readonly isActive: Prisma.FieldRef<"Server", 'Boolean'>
+  readonly load: Prisma.FieldRef<"Server", 'Int'>
+  readonly ping: Prisma.FieldRef<"Server", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Server", 'DateTime'>
+  readonly updatedAt: Prisma.FieldRef<"Server", 'DateTime'>
 }
     
 

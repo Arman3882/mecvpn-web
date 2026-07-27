@@ -52,6 +52,7 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
+  Plan: 'Plan',
   Subscription: 'Subscription',
   Device: 'Device',
   Server: 'Server'
@@ -77,20 +78,39 @@ export const UserScalarFieldEnum = {
   id: 'id',
   email: 'email',
   password: 'password',
+  role: 'role',
   createdAt: 'createdAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const PlanScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  durationDays: 'durationDays',
+  deviceLimit: 'deviceLimit',
+  priceCents: 'priceCents',
+  currency: 'currency',
+  isActive: 'isActive',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlanScalarFieldEnum = (typeof PlanScalarFieldEnum)[keyof typeof PlanScalarFieldEnum]
+
+
 export const SubscriptionScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   plan: 'plan',
+  planId: 'planId',
   status: 'status',
   startedAt: 'startedAt',
   expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[keyof typeof SubscriptionScalarFieldEnum]
@@ -99,13 +119,18 @@ export type SubscriptionScalarFieldEnum = (typeof SubscriptionScalarFieldEnum)[k
 export const DeviceScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
+  subscriptionId: 'subscriptionId',
   name: 'name',
+  platform: 'platform',
   uuid: 'uuid',
+  inboundId: 'inboundId',
   email: 'email',
   subId: 'subId',
-  inboundId: 'inboundId',
   expiresAt: 'expiresAt',
-  createdAt: 'createdAt'
+  lastSeen: 'lastSeen',
+  lastIp: 'lastIp',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type DeviceScalarFieldEnum = (typeof DeviceScalarFieldEnum)[keyof typeof DeviceScalarFieldEnum]
@@ -115,9 +140,18 @@ export const ServerScalarFieldEnum = {
   id: 'id',
   name: 'name',
   country: 'country',
+  city: 'city',
+  flag: 'flag',
   host: 'host',
   panelPort: 'panelPort',
-  createdAt: 'createdAt'
+  inboundId: 'inboundId',
+  publicKey: 'publicKey',
+  subscriptionUrl: 'subscriptionUrl',
+  isActive: 'isActive',
+  load: 'load',
+  ping: 'ping',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
 } as const
 
 export type ServerScalarFieldEnum = (typeof ServerScalarFieldEnum)[keyof typeof ServerScalarFieldEnum]
