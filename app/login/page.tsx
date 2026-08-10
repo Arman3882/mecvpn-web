@@ -59,15 +59,24 @@ export default function LoginPage() {
 
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-[#03090f] text-white">
-      {/* Temporary background until we add the final image */}
+      {/* MEC VPN auth background */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -left-40 top-[15%] h-[520px] w-[520px] rounded-full bg-emerald-400/[0.10] blur-[150px]" />
+        <div
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: "url('/IMG_0403.png')",
+          }}
+        />
 
-        <div className="absolute -right-40 top-[10%] h-[620px] w-[620px] rounded-full bg-emerald-400/[0.12] blur-[160px]" />
+        {/* Dark layer keeps the forms readable */}
+        <div className="absolute inset-0 bg-[#02070c]/55" />
 
-        <div className="absolute bottom-[-320px] left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-cyan-400/[0.06] blur-[170px]" />
+        {/* Emerald atmosphere */}
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(3,9,15,0.05)_0%,rgba(3,9,15,0.28)_52%,rgba(2,7,12,0.80)_100%)]" />
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_10%,rgba(3,9,15,0.30)_58%,rgba(3,9,15,0.92)_100%)]" />
+        {/* Edge shading */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#02070c]/55 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-[#02070c]/80 to-transparent" />
       </div>
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[760px] flex-col items-center px-4 py-8 sm:px-6 sm:py-10">
